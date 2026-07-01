@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VBA Code Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">{ }</span>
+      <div>
+        <h1>VBA Code Generator</h1>
+        <p class="tagline">Accurate, validated Visual Basic for Applications macros</p>
+      </div>
+    </div>
+    <div id="mode-badge" class="badge badge-muted" title="Generation mode">checking…</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="nl" role="tab">Describe it</button>
+        <button class="tab" data-tab="tpl" role="tab">Templates</button>
+      </div>
+
+      <!-- Natural-language tab -->
+      <div class="tab-body" id="tab-nl">
+        <label class="field">
+          <span>Target application</span>
+          <select id="nl-app">
+            <option value="Excel">Excel</option>
+            <option value="Word">Word</option>
+            <option value="Access">Access</option>
+            <option value="PowerPoint">PowerPoint</option>
+            <option value="Outlook">Outlook</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>What should the macro do?</span>
+          <textarea id="nl-desc" rows="6"
+            placeholder="e.g. Loop through column A on Sheet1 and highlight cells greater than 100 in red."></textarea>
+        </label>
+        <button id="nl-generate" class="btn btn-primary">Generate VBA</button>
+        <p class="hint" id="nl-hint"></p>
+      </div>
+
+      <!-- Templates tab -->
+      <div class="tab-body is-hidden" id="tab-tpl">
+        <label class="field">
+          <span>Choose a template</span>
+          <select id="tpl-select"></select>
+        </label>
+        <p class="tpl-desc" id="tpl-desc"></p>
+        <div id="tpl-params" class="params"></div>
+        <button id="tpl-generate" class="btn btn-primary">Generate VBA</button>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="output-head">
+        <h2>Generated code</h2>
+        <div class="output-actions">
+          <span id="source-tag" class="badge badge-muted is-hidden"></span>
+          <button id="copy-btn" class="btn btn-ghost" disabled>Copy</button>
+          <button id="download-btn" class="btn btn-ghost" disabled>Download .bas</button>
+        </div>
+      </div>
+      <div id="validation" class="validation is-hidden"></div>
+      <pre class="code"><code id="code-out">Your generated VBA will appear here.</code></pre>
+      <div id="explanation" class="explanation is-hidden"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast is-hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
